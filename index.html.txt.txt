@@ -1,0 +1,1791 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>달콤한 팬케이크 만들기 - 파스텔 베이킹 카페</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Gaegu:wght@400;700&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-cream: #fff9f2;
+      --bg-blush: #ffeef4;
+      --accent-strawberry: #ff7597;
+      --accent-caramel: #d98a4e;
+      --text-cocoa: #4a3525;
+    }
+
+    body {
+      font-family: 'Noto Sans KR', sans-serif;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(255, 194, 214, 0.45) 0%, transparent 42%),
+        radial-gradient(circle at 88% 14%, rgba(255, 232, 179, 0.55) 0%, transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(207, 240, 224, 0.45) 0%, transparent 45%),
+        linear-gradient(180deg, #fffaf4 0%, #fff1f5 100%);
+      color: var(--text-cocoa);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-cute {
+      font-family: 'Gaegu', 'Noto Sans KR', cursive, sans-serif;
+    }
+
+    /* 부드러운 플로팅 및 바운스 애니메이션 */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-7px); }
+    }
+
+    @keyframes popIn {
+      0% { transform: scale(0.75); opacity: 0; }
+      70% { transform: scale(1.06); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes whiskMotion {
+      0%, 100% { transform: translate(0px, 0px) rotate(0deg); }
+      25% { transform: translate(18px, -10px) rotate(22deg); }
+      50% { transform: translate(0px, -16px) rotate(0deg); }
+      75% { transform: translate(-18px, -8px) rotate(-22deg); }
+    }
+
+    @keyframes sugarSprinkle {
+      0% { transform: translateY(-18px) scale(0.7); opacity: 0; }
+      35% { opacity: 1; }
+      100% { transform: translateY(38px) scale(1); opacity: 0; }
+    }
+
+    @keyframes ovenSlideIn {
+      0% { transform: translateX(-85px) scale(0.92); opacity: 0.4; }
+      75% { transform: translateX(6px) scale(1.01); opacity: 1; }
+      100% { transform: translateX(0px) scale(1); opacity: 1; }
+    }
+
+    @keyframes bakePuff {
+      0%, 100% { transform: scaleY(1) scaleX(1); }
+      50% { transform: scaleY(1.06) scaleX(0.98); }
+    }
+
+    @keyframes steamRise {
+      0% { transform: translateY(6px) scaleX(0.9); opacity: 0; }
+      40% { opacity: 0.75; }
+      100% { transform: translateY(-28px) scaleX(1.15); opacity: 0; }
+    }
+
+    @keyframes heartFloat {
+      0% { transform: translateY(0) scale(0.7); opacity: 0; }
+      30% { opacity: 1; }
+      100% { transform: translateY(-48px) scale(1.2); opacity: 0; }
+    }
+
+    @keyframes biteChomp {
+      0%, 100% { transform: scale(1) rotate(0deg); }
+      35% { transform: scale(1.12) rotate(-4deg); }
+      70% { transform: scale(0.95) rotate(3deg); }
+    }
+
+    .animate-float { animation: floatSlow 3.2s ease-in-out infinite; }
+    .animate-pop { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-whisk { animation: whiskMotion 0.75s ease-in-out infinite; }
+    .animate-sugar { animation: sugarSprinkle 0.9s ease-in infinite; }
+    .animate-oven-in { animation: ovenSlideIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    .animate-puff { animation: bakePuff 1.6s ease-in-out infinite; }
+    .animate-steam { animation: steamRise 2s ease-out infinite; }
+    .animate-heart { animation: heartFloat 1.5s ease-out forwards; }
+    .animate-bite { animation: biteChomp 0.55s ease-in-out; }
+
+    /* 입체 캔디 버튼 스타일 */
+    .btn-candy {
+      transition: transform 0.14s ease, box-shadow 0.14s ease, filter 0.14s ease;
+    }
+    .btn-candy:hover:not(:disabled) {
+      transform: translateY(-2px);
+      filter: brightness(1.03);
+    }
+    .btn-candy:active:not(:disabled) {
+      transform: translateY(2px);
+    }
+
+    /* 데코 캔버스 영역 */
+    .deco-stage {
+      background:
+        radial-gradient(circle at 50% 45%, #ffffff 0%, #fff6ec 68%, #f8e5d2 100%);
+      touch-action: manipulation;
+    }
+  </style>
+</head>
+<body class="antialiased selection:bg-pink-200 selection:text-amber-950">
+  <!-- 상단 헤더 & 사운드 토글 -->
+  <header class="w-full max-w-5xl mx-auto px-4 pt-4 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-2.5 bg-white/85 backdrop-blur-sm px-3.5 py-2 rounded-full shadow-sm border border-pink-100">
+      <span class="text-xl" aria-hidden="true">🥞</span>
+      <span class="font-cute text-xl sm:text-2xl font-bold text-amber-900 tracking-tight">모모의 팬케이크 카페</span>
+    </div>
+
+    <div class="flex items-center gap-2">
+      <button
+        id="soundToggleBtn"
+        type="button"
+        onclick="toggleSound()"
+        aria-label="효과음 켜기 또는 끄기"
+        class="btn-candy flex items-center gap-1.5 bg-white/90 hover:bg-white text-amber-900 px-3.5 py-2 rounded-full shadow-sm border border-amber-200/80 text-sm font-medium cursor-pointer"
+      >
+        <span id="soundIcon">🔊</span>
+        <span id="soundLabel" class="hidden sm:inline">소리 켜짐</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- 메인 컨테이너 -->
+  <main class="w-full max-w-5xl mx-auto px-4 py-3 sm:py-6 flex flex-col items-center">
+    <!-- 단계 진행 바 (레시피/플레이/엔딩 중 표시) -->
+    <div id="progressWrapper" class="w-full max-w-3xl mb-4 hidden">
+      <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-amber-900/80 mb-1.5 px-1">
+        <span id="progressStepText">준비 단계</span>
+        <span id="progressPercentText">0%</span>
+      </div>
+      <div class="w-full h-3 bg-white/90 rounded-full p-0.5 shadow-inner border border-pink-100 overflow-hidden">
+        <div
+          id="progressBarFill"
+          class="h-full rounded-full bg-gradient-to-r from-pink-400 via-amber-300 to-amber-500 transition-all duration-500 ease-out"
+          style="width: 0%;"
+        ></div>
+      </div>
+    </div>
+
+    <!-- 2컬럼 메인 보드 (모바일 세로 스택, 데스크톱 좌측 캐릭터/대사 + 우측 인터랙션 스테이지) -->
+    <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+      <!-- 좌측: 귀여운 미소녀 캐릭터 & 말풍선 -->
+      <section class="lg:col-span-5 bg-white/85 backdrop-blur-md rounded-3xl p-4 sm:p-5 shadow-lg shadow-pink-200/40 border border-white flex flex-col items-center relative">
+        <!-- 떠다니는 하트/반짝이 컨테이너 -->
+        <div id="reactionParticles" class="pointer-events-none absolute inset-0 overflow-hidden rounded-3xl z-20"></div>
+
+        <!-- 캐릭터 이름표 -->
+        <div class="w-full flex items-center justify-between mb-2">
+          <span class="inline-flex items-center gap-1.5 bg-pink-100 text-pink-700 text-xs font-bold px-3 py-1 rounded-full">
+            <span>🎀</span> 파티시에 모모
+          </span>
+          <span id="moodBadge" class="text-xs font-semibold text-amber-800 bg-amber-100/90 px-2.5 py-1 rounded-full">
+            방긋 미소
+          </span>
+        </div>
+
+        <!-- 미소녀 SVG 일러스트 (표정/포즈/소품 반응형 변화) -->
+        <div class="w-full max-w-[240px] sm:max-w-[270px] aspect-square flex items-center justify-center animate-float">
+          <svg id="momoSvg" viewBox="0 0 280 280" class="w-full h-full drop-shadow-md" role="img" aria-label="귀여운 파티시에 모모 캐릭터">
+            <defs>
+              <linearGradient id="hairGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffd0df" />
+                <stop offset="60%" stop-color="#f79bb8" />
+                <stop offset="100%" stop-color="#e3769a" />
+              </linearGradient>
+              <linearGradient id="skinGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#fff0e6" />
+                <stop offset="100%" stop-color="#fdd8c4" />
+              </linearGradient>
+              <linearGradient id="dressGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#fffdf9" />
+                <stop offset="100%" stop-color="#ffe7ee" />
+              </linearGradient>
+              <linearGradient id="apronGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+                <stop offset="0%" stop-color="#ffe08a" />
+                <stop offset="100%" stop-color="#ffc857" />
+              </linearGradient>
+            </defs>
+
+            <!-- 배경 소프트 원 -->
+            <circle cx="140" cy="142" r="112" fill="#fff0f5" opacity="0.85" />
+            <circle cx="140" cy="142" r="96" fill="#fffaf2" opacity="0.7" />
+
+            <!-- 뒷머리 -->
+            <path d="M62 126 C55 62, 102 32, 140 32 C178 32, 225 62, 218 126 C226 168, 216 204, 198 214 L82 214 C64 204, 54 168, 62 126 Z" fill="url(#hairGrad)" />
+
+            <!-- 상의 & 앞치마 -->
+            <path d="M84 205 C84 184, 108 175, 140 175 C172 175, 196 184, 196 205 L208 266 L72 266 Z" fill="url(#dressGrad)" stroke="#f3c5d4" stroke-width="2.5" />
+            <!-- 앞치마 -->
+            <path d="M100 192 L180 192 L188 266 L92 266 Z" fill="url(#apronGrad)" stroke="#eab043" stroke-width="2" />
+            <path d="M100 192 L92 178 M180 192 L188 178" stroke="#eab043" stroke-width="3.5" stroke-linecap="round" />
+            <!-- 앞치마 작은 팬케이크 자수 -->
+            <ellipse cx="140" cy="233" rx="18" ry="6" fill="#d98a4e" />
+            <ellipse cx="140" cy="227" rx="19" ry="7" fill="#f3b778" />
+            <ellipse cx="140" cy="222" rx="8" ry="3.5" fill="#fff3c4" />
+
+            <!-- 목 & 얼굴 -->
+            <rect x="126" y="156" width="28" height="26" rx="12" fill="url(#skinGrad)" />
+            <ellipse cx="140" cy="122" rx="56" ry="50" fill="url(#skinGrad)" stroke="#f2c4ae" stroke-width="1.5" />
+
+            <!-- 귀 -->
+            <ellipse cx="83" cy="126" rx="8" ry="12" fill="url(#skinGrad)" stroke="#f2c4ae" stroke-width="1.5" />
+            <ellipse cx="197" cy="126" rx="8" ry="12" fill="url(#skinGrad)" stroke="#f2c4ae" stroke-width="1.5" />
+
+            <!-- 홍조 -->
+            <ellipse cx="101" cy="136" rx="11" ry="6.5" fill="#ff8fab" opacity="0.52" />
+            <ellipse cx="179" cy="136" rx="11" ry="6.5" fill="#ff8fab" opacity="0.52" />
+
+            <!-- 눈썹 그룹 -->
+            <g id="momoEyebrows" stroke="#8a4f63" stroke-width="2.8" stroke-linecap="round" fill="none">
+              <path d="M102 103 Q114 98 124 103" />
+              <path d="M156 103 Q166 98 178 103" />
+            </g>
+
+            <!-- 눈 그룹 (JS로 표정 변경) -->
+            <g id="momoEyes">
+              <!-- 기본 눈 -->
+              <g id="eyesNormal">
+                <ellipse cx="114" cy="120" rx="8.5" ry="10.5" fill="#4a2c38" />
+                <circle cx="111.5" cy="116.5" r="3.4" fill="#ffffff" />
+                <circle cx="116.5" cy="123" r="1.6" fill="#ffffff" />
+
+                <ellipse cx="166" cy="120" rx="8.5" ry="10.5" fill="#4a2c38" />
+                <circle cx="163.5" cy="116.5" r="3.4" fill="#ffffff" />
+                <circle cx="168.5" cy="123" r="1.6" fill="#ffffff" />
+              </g>
+              <!-- 신남/웃음 눈 (^ ^) -->
+              <g id="eyesHappy" class="hidden" stroke="#4a2c38" stroke-width="3.4" stroke-linecap="round" fill="none">
+                <path d="M104 122 Q114 110 124 122" />
+                <path d="M156 122 Q166 110 176 122" />
+              </g>
+              <!-- 집중/진지 눈 -->
+              <g id="eyesFocus" class="hidden">
+                <ellipse cx="114" cy="121" rx="8" ry="8.5" fill="#4a2c38" />
+                <circle cx="112" cy="118.5" r="2.8" fill="#ffffff" />
+                <ellipse cx="166" cy="121" rx="8" ry="8.5" fill="#4a2c38" />
+                <circle cx="164" cy="118.5" r="2.8" fill="#ffffff" />
+              </g>
+              <!-- 반짝/감동 눈 (★) -->
+              <g id="eyesSparkle" class="hidden">
+                <circle cx="114" cy="120" r="10" fill="#ff6b9d" />
+                <path d="M114 112 L116.2 117.6 L122 118 L117.5 121.8 L119 127.5 L114 124.2 L109 127.5 L110.5 121.8 L106 118 L111.8 117.6 Z" fill="#fff9db" />
+                <circle cx="166" cy="120" r="10" fill="#ff6b9d" />
+                <path d="M166 112 L168.2 117.6 L174 118 L169.5 121.8 L171 127.5 L166 124.2 L161 127.5 L162.5 121.8 L158 118 L163.8 117.6 Z" fill="#fff9db" />
+              </g>
+            </g>
+
+            <!-- 입 그룹 (JS로 표정 변경) -->
+            <g id="momoMouth">
+              <path id="mouthSmile" d="M131 141 Q140 151 149 141" stroke="#b5546d" stroke-width="3" stroke-linecap="round" fill="none" />
+              <path id="mouthOpen" class="hidden" d="M131 140 Q140 156 149 140 Z" fill="#ff85a1" stroke="#b5546d" stroke-width="2.4" stroke-linejoin="round" />
+              <path id="mouthFocus" class="hidden" d="M133 144 Q140 141 147 144" stroke="#b5546d" stroke-width="2.8" stroke-linecap="round" fill="none" />
+              <g id="mouthYum" class="hidden">
+                <path d="M129 140 Q140 157 151 140 Z" fill="#ff7597" stroke="#b5546d" stroke-width="2.4" stroke-linejoin="round" />
+                <ellipse cx="140" cy="148" rx="6" ry="3.5" fill="#ffa8be" />
+              </g>
+            </g>
+
+            <!-- 앞머리 & 파티시에 모자 -->
+            <path d="M84 112 C88 76, 118 66, 140 66 C162 66, 192 76, 196 112 C184 96, 170 90, 158 106 C152 92, 145 88, 140 104 C135 88, 128 92, 122 106 C110 90, 96 96, 84 112 Z" fill="url(#hairGrad)" />
+
+            <!-- 귀여운 파티시에 모자 -->
+            <g id="chefHat">
+              <path d="M102 68 C86 58, 92 30, 118 32 C124 18, 156 18, 162 32 C188 30, 194 58, 178 68 Z" fill="#ffffff" stroke="#f0d9df" stroke-width="2.5" />
+              <rect x="104" y="62" width="72" height="12" rx="6" fill="#fff5f8" stroke="#f3c5d4" stroke-width="2" />
+              <circle cx="140" cy="68" r="4" fill="#ff7597" />
+            </g>
+
+            <!-- 땀방울 (집중/굽기 단계에서 표시) -->
+            <path id="sweatDrop" class="hidden" d="M192 94 C192 94, 198 103, 198 107 A6 6 0 0 1 186 107 C186 103, 192 94, 192 94 Z" fill="#8ad8ff" />
+          </svg>
+        </div>
+
+        <!-- 대사 말풍선 -->
+        <div class="w-full bg-amber-50/95 border-2 border-amber-200/90 rounded-2xl p-3.5 sm:p-4 mt-1 shadow-sm">
+          <p id="momoSpeech" class="font-cute text-xl sm:text-2xl font-bold text-amber-950 leading-snug text-center">
+            안녕! 오늘 나와 함께 세상에서 제일 포근하고 달콤한 팬케이크를 만들어 볼래?
+          </p>
+        </div>
+      </section>
+
+      <!-- 우측: 동적 화면 스테이지 (시작 / 레시피 / 3초 타이머 / 1~7단계 / 먹기 & 엔딩) -->
+      <section id="stageCard" class="lg:col-span-7 bg-white/90 backdrop-blur-md rounded-3xl p-5 sm:p-7 shadow-lg shadow-amber-200/40 border border-white min-h-[430px] sm:min-h-[480px] flex flex-col justify-between">
+        <!-- 콘텐츠가 JS로 렌더링됨 -->
+      </section>
+    </div>
+  </main>
+
+  <!-- 커스텀 안내 토스트 메시지 (alert 대체) -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 bg-amber-950 text-white text-sm font-medium px-4 py-2.5 rounded-full shadow-xl opacity-0 pointer-events-none transition-all duration-300 z-50">
+    알림 메시지
+  </div>
+
+  <script>
+    // ==========================================
+    // 1. 전역 상태 관리
+    // ==========================================
+    const state = {
+      screen: 'start', // 'start' | 'recipe' | 'countdown' | 'step1'..'step7' | 'ending'
+      soundEnabled: true,
+      // 단계별 진행도
+      mixClicks: 0,
+      mixTarget: 6,
+      sugarClicks: 0,
+      sugarTarget: 5,
+      ovenInserted: false,
+      bakeProgress: 0, // 0 ~ 100
+      bakeIntervalId: null,
+      takenOut: false,
+      plated: false,
+      // 데코 상태
+      selectedTopping: 'strawberry',
+      placedToppings: [], // { id, type, x, y, rot, scale }
+      // 먹기 상태
+      bitesTaken: 0,
+      maxBites: 3,
+      isEatenComplete: false
+    };
+
+    // ==========================================
+    // 2. Web Audio API 부드러운 효과음 엔진
+    // ==========================================
+    let audioCtx = null;
+
+    function getAudioCtx() {
+      if (!state.soundEnabled) return null;
+      if (!audioCtx) {
+        const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+        if (AudioContextClass) {
+          audioCtx = new AudioContextClass();
+        }
+      }
+      if (audioCtx && audioCtx.state === 'suspended') {
+        audioCtx.resume().catch(() => {});
+      }
+      return audioCtx;
+    }
+
+    function playTone(freq, duration = 0.14, type = 'sine', volume = 0.12, delay = 0) {
+      const ctx = getAudioCtx();
+      if (!ctx) return;
+
+      try {
+        const now = ctx.currentTime + delay;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(volume, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+
+        osc.start(now);
+        osc.stop(now + duration + 0.03);
+      } catch (err) {
+        // 오디오 재생 제한 예외 무시
+      }
+    }
+
+    const sfx = {
+      click() {
+        playTone(620, 0.09, 'triangle', 0.1, 0);
+      },
+      pop() {
+        playTone(480, 0.08, 'sine', 0.12, 0);
+        playTone(720, 0.11, 'sine', 0.1, 0.05);
+      },
+      countdown(isGo = false) {
+        if (isGo) {
+          playTone(587.33, 0.12, 'triangle', 0.14, 0);
+          playTone(880, 0.25, 'triangle', 0.15, 0.09);
+        } else {
+          playTone(523.25, 0.14, 'sine', 0.12, 0);
+        }
+      },
+      stepComplete() {
+        playTone(523.25, 0.12, 'triangle', 0.12, 0);
+        playTone(659.25, 0.12, 'triangle', 0.12, 0.1);
+        playTone(783.99, 0.22, 'triangle', 0.14, 0.2);
+      },
+      bite() {
+        playTone(340, 0.09, 'square', 0.06, 0);
+        playTone(520, 0.12, 'sine', 0.11, 0.06);
+      },
+      fanfare() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, idx) => playTone(n, 0.22, 'triangle', 0.13, idx * 0.11));
+      }
+    };
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+      if (state.soundEnabled) {
+        icon.textContent = '🔊';
+        label.textContent = '소리 켜짐';
+        sfx.pop();
+        showToast('부드러운 효과음이 켜졌어요!');
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = '소리 꺼짐';
+        showToast('효과음을 껐어요.');
+      }
+    }
+
+    function showToast(msg) {
+      const toast = document.getElementById('toastBanner');
+      toast.textContent = msg;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100');
+        toast.classList.add('opacity-0', 'pointer-events-none');
+      }, 2000);
+    }
+
+    // ==========================================
+    // 3. 미소녀 표정 & 대사 업데이트
+    // ==========================================
+    function setMomoExpression({ mood = 'normal', mouth = 'smile', badge = '방긋 미소', sweat = false, speech = '' }) {
+      const eyesNormal = document.getElementById('eyesNormal');
+      const eyesHappy = document.getElementById('eyesHappy');
+      const eyesFocus = document.getElementById('eyesFocus');
+      const eyesSparkle = document.getElementById('eyesSparkle');
+
+      eyesNormal.classList.add('hidden');
+      eyesHappy.classList.add('hidden');
+      eyesFocus.classList.add('hidden');
+      eyesSparkle.classList.add('hidden');
+
+      if (mood === 'happy') eyesHappy.classList.remove('hidden');
+      else if (mood === 'focus') eyesFocus.classList.remove('hidden');
+      else if (mood === 'sparkle') eyesSparkle.classList.remove('hidden');
+      else eyesNormal.classList.remove('hidden');
+
+      const mouthSmile = document.getElementById('mouthSmile');
+      const mouthOpen = document.getElementById('mouthOpen');
+      const mouthFocus = document.getElementById('mouthFocus');
+      const mouthYum = document.getElementById('mouthYum');
+
+      mouthSmile.classList.add('hidden');
+      mouthOpen.classList.add('hidden');
+      mouthFocus.classList.add('hidden');
+      mouthYum.classList.add('hidden');
+
+      if (mouth === 'open') mouthOpen.classList.remove('hidden');
+      else if (mouth === 'focus') mouthFocus.classList.remove('hidden');
+      else if (mouth === 'yum') mouthYum.classList.remove('hidden');
+      else mouthSmile.classList.remove('hidden');
+
+      const sweatEl = document.getElementById('sweatDrop');
+      if (sweat) sweatEl.classList.remove('hidden');
+      else sweatEl.classList.add('hidden');
+
+      document.getElementById('moodBadge').textContent = badge;
+      if (speech) {
+        const speechEl = document.getElementById('momoSpeech');
+        speechEl.textContent = speech;
+        speechEl.classList.remove('animate-pop');
+        void speechEl.offsetWidth;
+        speechEl.classList.add('animate-pop');
+      }
+    }
+
+    function spawnHeart(emoji = '💗') {
+      const container = document.getElementById('reactionParticles');
+      const el = document.createElement('div');
+      el.textContent = emoji;
+      el.className = 'absolute text-xl animate-heart select-none';
+      el.style.left = `${20 + Math.random() * 60}%`;
+      el.style.bottom = `${22 + Math.random() * 25}%`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 1550);
+    }
+
+    // ==========================================
+    // 4. 진행률 바 관리
+    // ==========================================
+    const STEP_ORDER = ['recipe', 'countdown', 'step1', 'step2', 'step3', 'step4', 'step5', 'step6', 'step7', 'ending'];
+
+    function updateProgressBar() {
+      const wrapper = document.getElementById('progressWrapper');
+      const stepText = document.getElementById('progressStepText');
+      const percentText = document.getElementById('progressPercentText');
+      const fill = document.getElementById('progressBarFill');
+
+      if (state.screen === 'start') {
+        wrapper.classList.add('hidden');
+        return;
+      }
+      wrapper.classList.remove('hidden');
+
+      const labels = {
+        recipe: '레시피 확인 중',
+        countdown: '시작 카운트다운',
+        step1: '1/7단계 · 반죽하기',
+        step2: '2/7단계 · 설탕넣기',
+        step3: '3/7단계 · 오븐넣기',
+        step4: '4/7단계 · 굽기',
+        step5: '5/7단계 · 꺼내기',
+        step6: '6/7단계 · 접시에 담기',
+        step7: '7/7단계 · 데코하기',
+        ending: '시식 & 완성!'
+      };
+
+      const percents = {
+        recipe: 5,
+        countdown: 10,
+        step1: 22,
+        step2: 35,
+        step3: 48,
+        step4: 62,
+        step5: 74,
+        step6: 84,
+        step7: 94,
+        ending: 100
+      };
+
+      stepText.textContent = labels[state.screen] || '베이킹 중';
+      const pct = percents[state.screen] || 0;
+      percentText.textContent = `${pct}%`;
+      fill.style.width = `${pct}%`;
+    }
+
+    // ==========================================
+    // 5. 화면 전환 & 렌더링 함수들
+    // ==========================================
+    const stageCard = document.getElementById('stageCard');
+
+    function clearIntervals() {
+      if (state.bakeIntervalId) {
+        clearInterval(state.bakeIntervalId);
+        state.bakeIntervalId = null;
+      }
+      if (window.__countdownTimer) {
+        clearInterval(window.__countdownTimer);
+        window.__countdownTimer = null;
+      }
+    }
+
+    function goToScreen(nextScreen) {
+      clearIntervals();
+      state.screen = nextScreen;
+      updateProgressBar();
+
+      switch (nextScreen) {
+        case 'start':
+          renderStartScreen();
+          break;
+        case 'recipe':
+          renderRecipeScreen();
+          break;
+        case 'countdown':
+          renderCountdownScreen();
+          break;
+        case 'step1':
+          renderStep1Mix();
+          break;
+        case 'step2':
+          renderStep2Sugar();
+          break;
+        case 'step3':
+          renderStep3OvenIn();
+          break;
+        case 'step4':
+          renderStep4Bake();
+          break;
+        case 'step5':
+          renderStep5TakeOut();
+          break;
+        case 'step6':
+          renderStep6Plate();
+          break;
+        case 'step7':
+          renderStep7Decorate();
+          break;
+        case 'ending':
+          renderEndingScreen();
+          break;
+      }
+    }
+
+    // [1] 시작 화면
+    function renderStartScreen() {
+      setMomoExpression({
+        mood: 'happy',
+        mouth: 'open',
+        badge: '신남 · 환영',
+        sweat: false,
+        speech: '안녕! 오늘 나와 함께 세상에서 제일 포근하고 달콤한 팬케이크를 만들어 볼래?'
+      });
+
+      stageCard.innerHTML = `
+        <div class="animate-pop flex flex-col items-center justify-center text-center my-auto py-4">
+          <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-900 text-xs sm:text-sm font-bold px-4 py-1.5 rounded-full mb-4">
+            <span>🧁</span> 달콤한 베이킹 체험
+          </div>
+
+          <h1 class="font-cute text-4xl sm:text-6xl font-bold text-amber-950 leading-tight mb-3">
+            따끈따끈 <span class="text-pink-500">팬케이크</span> 만들기
+          </h1>
+
+          <p class="text-sm sm:text-base text-amber-900/75 max-w-md leading-relaxed mb-7">
+            반죽부터 오븐 굽기, 접시에 담고 나만의 토핑으로 꾸미기까지!
+            파티시에 모모와 함께 7단계 팬케이크를 완성해 보세요.
+          </p>
+
+          <!-- 미니 일러스트 뱃지 -->
+          <div class="flex items-center justify-center gap-3 sm:gap-5 mb-8 bg-amber-50/90 px-5 py-3.5 rounded-2xl border border-amber-200/70">
+            <span class="text-3xl sm:text-4xl" title="반죽">🥣</span>
+            <span class="text-amber-300 font-bold">→</span>
+            <span class="text-3xl sm:text-4xl" title="오븐 굽기">🔥</span>
+            <span class="text-amber-300 font-bold">→</span>
+            <span class="text-3xl sm:text-4xl" title="접시 & 데코">🍓</span>
+            <span class="text-amber-300 font-bold">→</span>
+            <span class="text-3xl sm:text-4xl" title="시식">😋</span>
+          </div>
+
+          <button
+            type="button"
+            onclick="sfx.pop(); spawnHeart('💖'); goToScreen('recipe');"
+            class="btn-candy w-full sm:w-auto px-10 py-4 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-400 to-amber-400 text-white font-cute text-3xl font-bold shadow-lg shadow-pink-300/60 border-b-4 border-rose-600 cursor-pointer"
+          >
+            스타트! ✨
+          </button>
+        </div>
+      `;
+    }
+
+    // [2] 레시피 안내 및 준비완료 화면
+    function renderRecipeScreen() {
+      setMomoExpression({
+        mood: 'normal',
+        mouth: 'smile',
+        badge: '친절 설명',
+        sweat: false,
+        speech: '순서는 정말 간단해! 레시피를 쓱 훑어본 뒤 준비가 되면 [준비완료!] 버튼을 눌러줘!'
+      });
+
+      const steps = [
+        { num: '1', icon: '🥣', title: '반죽하기', desc: '밀가루, 우유, 달걀을 골고루 섞어 부드러운 반죽을 만들어요.' },
+        { num: '2', icon: '🍬', title: '설탕넣기', desc: '달콤한 설탕을 솔솔 뿌려 맛있는 단맛을 더해줘요.' },
+        { num: '3', icon: '📥', title: '오븐넣기', desc: '예열된 오븐 안에 반죽을 조심스럽게 쏙 넣어요.' },
+        { num: '4', icon: '🔥', title: '굽기', desc: '보글보글 부풀어 오르며 노릇노릇 구워질 때까지 기다려요.' },
+        { num: '5', icon: '🧤', title: '꺼내기', desc: '뜨거우니까 조심조심! 잘 구워진 팬케이크를 꺼내요.' },
+        { num: '6', icon: '🍽️', title: '접시에 담기', desc: '예쁜 카페 접시 위에 폭신한 팬케이크를 올려요.' },
+        { num: '7', icon: '🍓', title: '데코하기', desc: '딸기, 시럽, 크림 등 좋아하는 토핑으로 자유롭게 꾸며요!' }
+      ];
+
+      stageCard.innerHTML = `
+        <div class="animate-pop flex flex-col h-full justify-between">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-4">
+              <div>
+                <h2 class="font-cute text-3xl sm:text-4xl font-bold text-amber-950">오늘의 팬케이크 레시피</h2>
+                <p class="text-xs sm:text-sm text-amber-900/70 mt-0.5">총 7단계로 차근차근 만들어 봐요</p>
+              </div>
+              <button
+                type="button"
+                onclick="sfx.click(); goToScreen('start');"
+                class="text-xs sm:text-sm font-semibold text-amber-800 hover:text-pink-600 bg-amber-100/80 px-3 py-1.5 rounded-xl transition cursor-pointer"
+              >
+                ← 처음으로
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 max-h-[300px] sm:max-h-[320px] overflow-y-auto pr-1">
+              ${steps.map(s => `
+                <div class="flex items-start gap-3 bg-amber-50/80 hover:bg-pink-50/70 border border-amber-200/60 rounded-2xl p-3 transition">
+                  <div class="w-7 h-7 rounded-full bg-pink-400 text-white font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+                    ${s.num}
+                  </div>
+                  <div class="min-w-0">
+                    <div class="font-bold text-sm text-amber-950 flex items-center gap-1.5">
+                      <span>${s.icon}</span>
+                      <span>${s.title}</span>
+                    </div>
+                    <p class="text-xs text-amber-900/75 leading-relaxed mt-0.5">${s.desc}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="pt-5 mt-4 border-t border-amber-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span class="text-xs sm:text-sm text-amber-800/80 font-medium">
+              ⏱️ 준비완료 후 3초 카운트다운이 시작돼요!
+            </span>
+            <button
+              type="button"
+              onclick="sfx.pop(); goToScreen('countdown');"
+              class="btn-candy w-full sm:w-auto px-8 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-400 to-teal-500 text-white font-cute text-2xl sm:text-3xl font-bold shadow-md shadow-emerald-200 border-b-4 border-emerald-600 cursor-pointer"
+            >
+              준비완료! ✅
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    // [3] 3초 카운트다운 타이머 화면
+    function renderCountdownScreen() {
+      setMomoExpression({
+        mood: 'focus',
+        mouth: 'open',
+        badge: '집중 · 카운트다운',
+        sweat: true,
+        speech: '좋았어! 앞치마 매고 손목 스냅 준비! 3, 2, 1 카운트다운~!'
+      });
+
+      let count = 3;
+      stageCard.innerHTML = `
+        <div class="flex flex-col items-center justify-center text-center my-auto py-8">
+          <p class="text-sm sm:text-base font-bold text-pink-500 uppercase tracking-wider mb-3">
+            GET READY!
+          </p>
+          <div id="countdownNumber" class="font-cute text-8xl sm:text-9xl font-bold text-amber-950 animate-pop select-none">
+            3
+          </div>
+          <p id="countdownSub" class="font-cute text-2xl sm:text-3xl text-amber-800/80 mt-4">
+            곧 반죽 만들기가 시작돼요!
+          </p>
+        </div>
+      `;
+
+      sfx.countdown(false);
+
+      window.__countdownTimer = setInterval(() => {
+        count -= 1;
+        const numEl = document.getElementById('countdownNumber');
+        const subEl = document.getElementById('countdownSub');
+        if (!numEl) return;
+
+        if (count > 0) {
+          sfx.countdown(false);
+          numEl.textContent = String(count);
+          numEl.classList.remove('animate-pop');
+          void numEl.offsetWidth;
+          numEl.classList.add('animate-pop');
+        } else if (count === 0) {
+          sfx.countdown(true);
+          numEl.textContent = 'GO! 🥞';
+          numEl.classList.remove('text-amber-950');
+          numEl.classList.add('text-pink-500');
+          subEl.textContent = '베이킹 스타트!!';
+          numEl.classList.remove('animate-pop');
+          void numEl.offsetWidth;
+          numEl.classList.add('animate-pop');
+        } else {
+          clearInterval(window.__countdownTimer);
+          resetBakingState();
+          goToScreen('step1');
+        }
+      }, 900);
+    }
+
+    function resetBakingState() {
+      state.mixClicks = 0;
+      state.sugarClicks = 0;
+      state.ovenInserted = false;
+      state.bakeProgress = 0;
+      state.takenOut = false;
+      state.plated = false;
+      state.placedToppings = [];
+      state.bitesTaken = 0;
+      state.isEatenComplete = false;
+    }
+
+    // ==========================================
+    // 6. 1~7단계 미니 인터랙션
+    // ==========================================
+
+    // [1단계: 반죽하기]
+    function renderStep1Mix() {
+      setMomoExpression({
+        mood: 'happy',
+        mouth: 'smile',
+        badge: '1단계 · 반죽하기',
+        sweat: false,
+        speech: '밀가루, 우유, 달걀이 들어있어! 볼을 눌러 거품기로 쓱쓱 저어줘!'
+      });
+
+      updateMixUI(true);
+    }
+
+    function handleMixClick() {
+      if (state.mixClicks >= state.mixTarget) return;
+      state.mixClicks += 1;
+      sfx.pop();
+      if (state.mixClicks % 2 === 0) spawnHeart('🥣');
+      updateMixUI(false);
+
+      if (state.mixClicks >= state.mixTarget) {
+        sfx.stepComplete();
+        setMomoExpression({
+          mood: 'sparkle',
+          mouth: 'open',
+          badge: '반죽 완성!',
+          sweat: false,
+          speech: '우와~ 윤기가 흐르는 매끈한 팬케이크 반죽이 됐어! 다음은 설탕이야!'
+        });
+      }
+    }
+
+    function updateMixUI(initial = false) {
+      const ratio = Math.min(1, state.mixClicks / state.mixTarget);
+      const pct = Math.round(ratio * 100);
+      // 반죽 색상: 연노랑 크림색 -> 따뜻한 바닐라 반죽색
+      const batterColor = ratio < 0.4 ? '#fff6dc' : ratio < 0.8 ? '#ffebbc' : '#ffe09e';
+      const isDone = state.mixClicks >= state.mixTarget;
+
+      if (initial) {
+        stageCard.innerHTML = `
+          <div class="animate-pop flex flex-col h-full justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold bg-pink-100 text-pink-600 px-3 py-1 rounded-full">STEP 01 / 07</span>
+              <span id="mixCounterText" class="text-sm font-bold text-amber-900">0 / ${state.mixTarget} 저어주기</span>
+            </div>
+
+            <div class="text-center my-1">
+              <h2 class="font-cute text-3xl sm:text-4xl font-bold text-amber-950">1단계 · 반죽하기</h2>
+              <p class="text-xs sm:text-sm text-amber-900/75 mt-1">아래 반죽 볼을 클릭하거나 터치해서 골고루 섞어주세요!</p>
+            </div>
+
+            <!-- 인터랙티브 반죽 볼 -->
+            <div class="flex flex-col items-center justify-center my-2">
+              <button
+                id="mixBowlBtn"
+                type="button"
+                onclick="handleMixClick()"
+                class="relative w-52 h-44 sm:w-60 sm:h-48 rounded-3xl focus:outline-none cursor-pointer group"
+                aria-label="반죽 볼 젓기"
+              >
+                <svg viewBox="0 0 240 200" class="w-full h-full drop-shadow-md">
+                  <!-- 볼 뒤쪽 -->
+                  <path d="M35 88 C35 64, 205 64, 205 88 L195 148 C190 172, 50 172, 45 148 Z" fill="#ffd6e5" stroke="#f2a7c2" stroke-width="3" />
+                  <!-- 반죽 표면 -->
+                  <ellipse id="batterSurface" cx="120" cy="88" rx="80" ry="20" fill="${batterColor}" stroke="#f3cf8d" stroke-width="2" />
+                  <!-- 재료 알갱이(섞일수록 줄어듦) -->
+                  <g id="rawIngredients" opacity="1">
+                    <circle cx="88" cy="84" r="7" fill="#ffffff" />
+                    <circle cx="148" cy="82" r="8" fill="#fffdf7" />
+                    <ellipse cx="122" cy="91" rx="9" ry="5" fill="#ffd166" />
+                  </g>
+                  <!-- 볼 앞 하이라이트 -->
+                  <path d="M56 105 C62 135, 80 152, 100 158" stroke="#ffffff" stroke-width="4" stroke-linecap="round" fill="none" opacity="0.65" />
+                </svg>
+
+                <!-- 거품기 SVG -->
+                <div id="whiskTool" class="absolute -top-2 right-4 sm:right-6 w-20 h-20 pointer-events-none transition-transform">
+                  <svg viewBox="0 0 100 100" class="w-full h-full">
+                    <line x1="78" y1="16" x2="46" y2="52" stroke="#d98a4e" stroke-width="7" stroke-linecap="round" />
+                    <ellipse cx="34" cy="66" rx="14" ry="20" transform="rotate(-35 34 66)" fill="none" stroke="#94a3b8" stroke-width="2.5" />
+                    <ellipse cx="34" cy="66" rx="8" ry="16" transform="rotate(-35 34 66)" fill="none" stroke="#cbd5e1" stroke-width="2" />
+                  </svg>
+                </div>
+              </button>
+
+              <!-- 섞기 게이지 -->
+              <div class="w-full max-w-xs mt-2">
+                <div class="h-3 bg-amber-100 rounded-full overflow-hidden">
+                  <div id="mixBar" class="h-full bg-gradient-to-r from-amber-300 to-pink-400 transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-3 border-t border-amber-100">
+              <button
+                id="nextFromMixBtn"
+                type="button"
+                disabled
+                onclick="sfx.click(); goToScreen('step2');"
+                class="btn-candy w-full sm:w-auto px-7 py-3 rounded-2xl bg-pink-500 disabled:bg-stone-200 disabled:text-stone-400 text-white font-cute text-2xl font-bold shadow-md disabled:shadow-none cursor-pointer disabled:cursor-not-allowed"
+              >
+                다음: 설탕넣기 →
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        document.getElementById('mixCounterText').textContent = `${state.mixClicks} / ${state.mixTarget} 저어주기`;
+        document.getElementById('mixBar').style.width = `${pct}%`;
+        const surface = document.getElementById('batterSurface');
+        surface.setAttribute('fill', batterColor);
+
+        const raw = document.getElementById('rawIngredients');
+        raw.setAttribute('opacity', String(Math.max(0, 1 - ratio * 1.25)));
+
+        const whisk = document.getElementById('whiskTool');
+        whisk.classList.remove('animate-whisk');
+        void whisk.offsetWidth;
+        whisk.classList.add('animate-whisk');
+
+        const nextBtn = document.getElementById('nextFromMixBtn');
+        if (isDone) {
+          nextBtn.disabled = false;
+        }
+      }
+    }
+
+    // [2단계: 설탕넣기]
+    function renderStep2Sugar() {
+      setMomoExpression({
+        mood: 'happy',
+        mouth: 'open',
+        badge: '2단계 · 달콤 충전',
+        sweat: false,
+        speech: '반죽이 예쁘게 됐어! 이제 설탕 스푼을 눌러 반죽 위에 달콤한 설탕을 솔솔 뿌려줘!'
+      });
+
+      updateSugarUI(true);
+    }
+
+    function handleSugarClick() {
+      if (state.sugarClicks >= state.sugarTarget) return;
+      state.sugarClicks += 1;
+      sfx.pop();
+      spawnHeart('🍬');
+      updateSugarUI(false);
+
+      if (state.sugarClicks >= state.sugarTarget) {
+        sfx.stepComplete();
+        setMomoExpression({
+          mood: 'sparkle',
+          mouth: 'yum',
+          badge: '달콤함 가득!',
+          sweat: false,
+          speech: '와~ 벌써부터 달콤한 냄새가 솔솔 나! 이제 오븐에 넣을 차례야!'
+        });
+      }
+    }
+
+    function updateSugarUI(initial = false) {
+      const isDone = state.sugarClicks >= state.sugarTarget;
+      const pct = Math.round((state.sugarClicks / state.sugarTarget) * 100);
+
+      if (initial) {
+        stageCard.innerHTML = `
+          <div class="animate-pop flex flex-col h-full justify-between">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-bold bg-pink-100 text-pink-600 px-3 py-1 rounded-full">STEP 02 / 07</span>
+              <span id="sugarCounterText" class="text-sm font-bold text-amber-900">0 / ${state.sugarTarget} 솔솔 뿌리기</span>
+            </div>
+
+            <div class="text-center my-1">
+              <h2 class="font-cute text-3xl sm:text-4xl font-bold text-amber-950">2단계 · 설탕넣기</h2>
+              <p class="text-xs sm:text-sm text-amber-900/75 mt-1">설탕 통/스푼을 눌러 반죽에 설탕을 뿌려주세요!</p>
+            </div>
+
+            <div class="flex flex-col items-center justify-center my-2">
+              <button
+                type="button"
+                onclick="handleSugarClick()"
+                class="relative w-56 h-48 sm:w-64 sm:h-52 rounded-3xl focus:outline-none cursor-pointer"
+                aria-label="설탕 뿌리기"
+              >
+                <svg viewBox="0 0 240 200" class="w-full h-full drop-shadow-md">
+                  <!-- 반죽 볼 -->
+                  <path d="M35 104 C35 82, 205 82, 205 104 L195 160 C190 182, 50 182, 45 160 Z" fill="#ffd6e5" stroke="#f2a7c2" stroke-width="3" />
+                  <ellipse cx="120" cy="104" rx="80" ry="18" fill="#ffe09e" stroke="#f3cf8d" stroke-width="2" />
+
+                  <!-- 설탕 결정 알갱이들 -->
+                  <g id="sugarSparkles">
+                    <circle cx="95" cy="102" r="2.5" fill="#ffffff" opacity="0.2" />
+                    <circle cx="122" cy="107" r="3" fill="#ffffff" opacity="0.2" />
+                    <circle cx="146" cy="101" r="2.5" fill="#ffffff" opacity="0.2" />
+                    <circle cx="110" cy="98" r="2" fill="#ffffff" opacity="0.2" />
+                    <circle cx="135" cy="106" r="2.5" fill="#ffffff" opacity="0.2" />
+                  </g>
+
+                  <!-- 설탕 통 -->
+                  <g transform="translate(132, 12)">
+                    <rect x="10" y="18" width="44" height="44" rx="10" fill="#fffdf9" stroke="#f7b2bd" stroke-width="2.5" />
+                    <rect x="14" y="10" width="36" height="10" rx="4" fill="#ff8fab" />
+                    <text x="32" y="45" text-anchor="middle" font-size="11" font-weight="bold" fill="#ff5c8a">SUGAR</text>
+                  </g>
+                </svg>
+
+                <!-- 떨어지는 설탕 파티클 -->
+                <div id="sugarDropAnim" class="hidden absolute top-14 left-1/2 -translate-x-4 flex gap-2 pointer-events-none">
+                  <span class="w-2 h-2 rounded-full bg-white shadow animate-sugar"></span>
+                  <span class="w-2.5 h-2.5 rounded-full bg-amber-50 shadow animate-sugar" style="animation-delay: 0.12s"></span>
+                  <span class="w-2 h-2 rounded-full bg-white shadow animate-sugar" style="animation-delay: 0.24s"></span>
+                </div>
+              </button>
+
+              <div class="w-full max-w-xs mt-1">
+                <div class="h-3 bg-amber-100 rounded-full overflow-hidden">
+                  <div id="sugarBar" class="h-full bg-gradient-to-r from-pink-300 to-amber-400 transition-all duration-300" style="width: ${pct}%"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex justify-end pt-3 border-t border-amber-100">
+              <button
+                id="nextFromSugarBtn"
+                type="button"
+                disabled
+                onclick="sfx.click(); goToScreen('step3');"
+                class="btn-candy w-full sm:w-auto px-7 py-3 rounded-2xl bg-pink-500 disabled:bg-stone-200 disabled:text-stone-400 text-white font-cute text-2xl font-bold shadow-md disabled:shadow-none cursor-pointer disabled:cursor-not-allowed"
+              >
+                다음: 오븐넣기 →
+              </button>
+            </div>
+          </div>
+        `;
+      } else {
+        document.getElementById('sugarCounterText').textContent = `${state.sugarClicks} / ${state.sugarTarget} 솔솔 뿌리기`;
+        document.getElementById('sugarBar').style.width = `${pct}%`;
+
+        const sparkles = document.querySelectorAll('#sugarSparkles circle');
+        sparkles.forEach((c, idx) => {
+          if (idx < state.sugarClicks) {
+            c.setAttribute('opacity', '1');
+            c.setAttribute('r', '3.6');
+          }
+        });
+
+        const dropBox = document.getElementById('sugarDropAnim');
+        dropBox.classList.remove('hidden');
+        setTimeout(() => {
+          if (dropBox) dropBox.classList.add('hidden');
+        }, 650);
+
+        if (isDone) {
+          document.getElementById('nextFromSugarBtn').disabled = false;
+        }
+      }
+    }
+
+    // [3단계: 오븐넣기]
+    function renderStep3OvenIn() {
+      setMomoExpression({
+        mood: 'focus',
+        mouth: 'smile',
+        badge: '3단계 · 오븐 투입',
+        sweat: false,
+        speech: '오븐이 따뜻하게 예열됐어! 반죽 팬을 오븐 안으로 쏙 넣어줘!'
+      });
+
+      stageCard.innerHTML = `
+        <div class="animate-pop flex flex-col h-full justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold bg-pink-100 text-pink-600 px-3 py-1 rounded-full">STEP 03 / 07</span>
+            <span id="ovenInStatus" class="text-sm font-bold text-amber-900">대기 중</span>
+          </div>
+
+          <div class="text-center my-1">
+            <h2 class="font-cute text-3xl sm:text-4xl font-bold text-amber-950">3단계 · 오븐넣기</h2>
+            <p class="text-xs sm:text-sm text-amber-900/75 mt-1">버튼을 눌러 반죽을 오븐 속에 쏙 넣어보세요!</p>
+          </div>
+
+          <div class="flex flex-col items-center justify-center my-2">
+            <div class="w-64 sm:w-72 h-48 relative flex items-center justify-center">
+              <svg viewBox="0 0 280 200" class="w-full h-full drop-shadow-md">
+                <!-- 오븐 본체 -->
+                <rect x="44" y="22" width="192" height="156" rx="22" fill="#fff5f7" stroke="#f0b6c6" stroke-width="3" />
+                <!-- 오븐 상단 제어판 -->
+                <rect x="58" y="34" width="164" height="24" rx="10" fill="#ffe1e9" />
+                <circle cx="80" cy="46" r="5" fill="#ff7597" />
+                <circle cx="100" cy="46" r="5" fill="#ffb703" />
+                <rect x="155" y="40" width="52" height="12" rx="6" fill="#4a3525" />
+                <text x="181" y="49" text-anchor="middle" font-size="8" fill="#ffb703" font-weight="bold">180°C</text>
+
+                <!-- 오븐 창문 -->
+                <rect x="64" y="68" width="152" height="94" rx="14" fill="#3d2c2e" stroke="#d99ba8" stroke-width="3" />
+                <!-- 오븐 내부 온기 -->
+                <rect id="ovenGlow" x="68" y="72" width="144" height="86" rx="11" fill="#ff9e44" opacity="0.22" />
+                <!-- 선반 -->
+                <line x1="74" y1="132" x2="206" y2="132" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" />
+
+                <!-- 오븐 안에 들어간 반죽 팬 (초기 숨김) -->
+                <g id="ovenInsidePan" opacity="0">
+                  <ellipse cx="140" cy="129" rx="44" ry="8" fill="#94a3b8" />
+                  <ellipse cx="140" cy="124" rx="36" ry="9" fill="#ffe09e" stroke="#f3cf8d" stroke-width="2" />
+                </g>
+              </svg>
+
+              <!-- 들어가기 전 외부 반죽 팬 -->
+              <div id="outsidePan" class="absolute left-1 bottom-12 flex flex-col items-center transition-all duration-500">
+                <div class="w-20 h-6 rounded-full bg-amber-200 border-2 border-amber-400 shadow flex items-center justify-center">
+                  <div class="w-14 h-2.5 rounded-full bg-amber-100"></div>
+                </div>
+                <span class="text-[11px] font-bold text-amber-900 mt-1 bg-white/80 px-2 py-0.5 rounded-full">반죽 팬</span>
+              </div>
+            </div>
+
+            <button
+              id="putInOvenBtn"
+              type="button"
+              onclick="handlePutInOven()"
+              class="btn-candy mt-2 px-7 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-white font-cute text-2xl font-bold shadow-md border-b-4 border-orange-500 cursor-pointer"
+            >
+              오븐에 쏙 넣기! 📥
+            </button>
+          </div>
+
+          <div class="flex justify-end pt-3 border-t border-amber-100">
+            <button
+              id="nextFromOvenInBtn"
+              type="button"
+              disabled
+              onclick="sfx.click(); goToScreen('step4');"
+              class="btn-candy w-full sm:w-auto px-7 py-3 rounded-2xl bg-pink-500 disabled:bg-stone-200 disabled:text-stone-400 text-white font-cute text-2xl font-bold shadow-md disabled:shadow-none cursor-pointer disabled:cursor-not-allowed"
+            >
+              다음: 굽기 →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handlePutInOven() {
+      if (state.ovenInserted) return;
+      state.ovenInserted = true;
+      sfx.stepComplete();
+      spawnHeart('🔥');
+
+      const outside = document.getElementById('outsidePan');
+      outside.style.opacity = '0';
+      outside.style.transform = 'translateX(60px) scale(0.8)';
+
+      const insidePan = document.getElementById('ovenInsidePan');
+      insidePan.setAttribute('opacity', '1');
+      insidePan.classList.add('animate-oven-in');
+
+      document.getElementById('ovenGlow').setAttribute('opacity', '0.45');
+      document.getElementById('ovenInStatus').textContent = '오븐 투입 완료!';
+      document.getElementById('putInOvenBtn').disabled = true;
+      document.getElementById('putInOvenBtn').classList.add('opacity-50');
+      document.getElementById('nextFromOvenInBtn').disabled = false;
+
+      setMomoExpression({
+        mood: 'happy',
+        mouth: 'open',
+        badge: '투입 완료!',
+        sweat: false,
+        speech: '완벽해! 이제 오븐 속에서 노릇노릇 구워질 준비가 끝났어!'
+      });
+    }
+
+    // [4단계: 굽기]
+    function renderStep4Bake() {
+      setMomoExpression({
+        mood: 'focus',
+        mouth: 'focus',
+        badge: '4단계 · 굽는 중',
+        sweat: true,
+        speech: '보글보글~ 폭신하게 부풀어 오르고 있어! [불 세기 UP!]으로 살짝 도와줄 수도 있어!'
+      });
+
+      state.bakeProgress = 0;
+
+      stageCard.innerHTML = `
+        <div class="animate-pop flex flex-col h-full justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold bg-pink-100 text-pink-600 px-3 py-1 rounded-full">STEP 04 / 07</span>
+            <span id="bakePercentLabel" class="text-sm font-bold text-amber-900">0% 구워짐</span>
+          </div>
+
+          <div class="text-center my-1">
+            <h2 class="font-cute text-3xl sm:text-4xl font-bold text-amber-950">4단계 · 굽기</h2>
+            <p class="text-xs sm:text-sm text-amber-900/75 mt-1">노릇노릇하게 구워질 때까지 기다리거나 버튼을 눌러 굽기를 재촉해 보세요!</p>
+          </div>
+
+          <div class="flex flex-col items-center justify-center my-1">
+            <div class="w-64 sm:w-72 h-48 relative flex items-center justify-center">
+              <svg viewBox="0 0 280 200" class="w-full h-full drop-shadow-md">
+                <!-- 오븐 본체 -->
+                <rect x="44" y="22" width="192" height="156" rx="22" fill="#fff5f7" stroke="#f0b6c6" stroke-width="3" />
+                <rect x="58" y="34" width="164" height="24" rx="10" fill="#ffe1e9" />
+                <circle id="ovenHeatDot" cx="80" cy="46" r="5.5" fill="#ff5400" />
+                <text x="175" y="49" text-anchor="middle" font-size="8" fill="#4a3525" font-weight="bold">BAKING</text>
+
+                <!-- 오븐 창문 -->
+                <rect x="64" y="68" width="152" height="94" rx="14" fill="#3d2c2e" stroke="#d99ba8" stroke-width="3" />
+                <rect id="bakeInnerGlow" x="68" y="72" width="144" height="86" rx="11" fill="#ff8c24" opacity="0.3" />
+                <line x1="74" y1="132" x2="206" y2="132" stroke="#cbd5e1" stroke-width="3" stroke-linecap="round" />
+
+                <!-- 부풀어 오르고 갈변하는 팬케이크 -->
+                <g id="bakingCakeGroup" class="animate-puff" style="transform-origin: 140px 128px;">
+                  <ellipse cx="140" cy="129" rx="44" ry="8" fill="#94a3b8" />
+                  <ellipse id="cakeBase" cx="140" cy="124" rx="36" ry="10" fill="#f7cf86" />
+                  <ellipse id="cakeTop" cx="140" cy="119" rx="34" ry="9" fill="#ffe7ad" />
+                </g>
+              </svg>
+            </div>
+
+            <!-- 굽기 게이지 & 부스트 버튼 -->
+            <div class="w-full max-w-sm flex items-center gap-3 mt-1">
+              <div class="flex-1 h-3.5 bg-amber-100 rounded-full overflow-hidden">
+                <div id="bakeBar" class="h-full bg-gradient-to-r from-amber-300 via-orange-400 to-rose-400 transition-all duration-200" style="width: 0%"></div>
+              </div>
+              <button
+                id="boostBakeBtn"
+                type="button"
+                onclick="handleBoostBake()"
+                class="btn-candy px-3.5 py-1.5 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 text-xs sm:text-sm font-bold border border-amber-300 cursor-pointer shrink-0"
+              >
+                🔥 굽기 UP!
+              </button>
+            </div>
+          </div>
+
+          <div class="flex justify-end pt-3 border-t border-amber-100">
+            <button
+              id="nextFromBakeBtn"
+              type="button"
+              disabled
+              onclick="sfx.click(); goToScreen('step5');"
+              class="btn-candy w-full sm:w-auto px-7 py-3 rounded-2xl bg-pink-500 disabled:bg-stone-200 disabled:text-stone-400 text-white font-cute text-2xl font-bold shadow-md disabled:shadow-none cursor-pointer disabled:cursor-not-allowed"
+            >
+              다음: 꺼내기 →
+            </button>
+          </div>
+        </div>
+      `;
+
+      state.bakeIntervalId = setInterval(() => {
+        if (state.bakeProgress < 100) {
+          state.bakeProgress = Math.min(100, state.bakeProgress + 4);
+          updateBakeVisuals();
+        }
+      }, 220);
+    }
+
+    function handleBoostBake() {
+      if (state.bakeProgress >= 100) return;
+      state.bakeProgress = Math.min(100, state.bakeProgress + 12);
+      sfx.pop();
+      spawnHeart('🔥');
+      updateBakeVisuals();
+    }
+
+    function updateBakeVisuals() {
+      const p = state.bakeProgress;
+      const bar = document.getElementById('bakeBar');
+      const label = document.getElementById('bakePercentLabel');
+      const cakeTop = document.getElementById('cakeTop');
+      const cakeBase = document.getElementById('cakeBase');
+      const glow = document.getElementById('bakeInnerGlow');
+      const nextBtn = document.getElementById('nextFromBakeBtn');
+      const boostBtn = document.getElementById('boostBakeBtn');
+
+      if (!bar || !label) return;
+
+      bar.style.width = `${p}%`;
+      label.textContent = `${p}% 구워짐`;
+
+      // 진행도에 따라 노릇노릇 갈색으로 변화
+      if (p < 50) {
+        cakeTop.setAttribute('fill', '#ffe09e');
+        cakeBase.setAttribute('fill', '#f2be6b');
+        glow.setAttribute('opacity', '0.35');
+      } else if (p < 100) {
+        cakeTop.setAttribute('fill', '#f4bc74');
+        cakeBase.setAttribute('fill', '#d98a4e');
+        glow.setAttribute('opacity', '0.5');
+      } else {
+        cakeTop.setAttribute('fill', '#e8a55d');
+        cakeBase.setAttribute('fill', '#c9783d');
+        glow.setAttribute('opacity', '0.25');
+        clearIntervals();
+        if (nextBtn) nextBtn.disabled = false;
+        if (boostBtn) boostBtn.disabled = true;
+        sfx.stepComplete();
+        setMomoExpression({
+          mood: 'sparkle',
+          mouth: 'open',
+          badge: '노릇노릇 완성!',
+          sweat: false,
+          speech: '짜잔~! 속은 폭신하고 겉은 노릇노릇하게 완벽히 구워졌어! 어서 꺼내자!'
+        });
+      }
+    }
+
+    // [5단계: 꺼내기]
+    function renderStep5TakeOut() {
+      setMomoExpression({
+        mood: 'focus',
+        mouth: 'open',
+        badge: '5단계 · 조심조심',
+        sweat: true,
+        speech: '오븐에서 막 나와서 뜨거워! 장갑을 끼고 조심스럽게 꺼내줘!'
+      });
+
+      stageCard.innerHTML = `
+        <div class="animate-pop flex flex-col h-full justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold bg-pink-100 text-pink-600 px-3 py-1 rounded-full">STEP 05 / 07</span>
+            <span id="takeOutBadge" class="text-sm font-bold text-amber-900">오븐 속 대기</span>
+          </div>
+
+          <div class="text-center my-1">
+            <h2 class="font-cute text-3xl sm:text-4xl font-bold text-amber-950">5단계 · 꺼내기</h2>
+            <p class="text-xs sm:text-sm text-amber-900/75 mt-1">꺼내기 버튼을 눌러 구워진 팬케이크를 조심스럽게 꺼내세요!</p>
+          </div>
+
+          <div class="flex flex-col items-center justify-center my-2">
+            <div class="w-64 sm:w-72 h-48 relative flex items-center justify-center">
+              <svg viewBox="0 0 280 200" class="w-full h-full drop-shadow-md">
+                <!-- 오븐 -->
+                <rect x="44" y="22" width="192" height="156" rx="22" fill="#fff5f7" stroke="#f0b6c6" stroke-width="3" />
+                <rect x="64" y="68" width="152" height="94" rx="14" fill="#3d2c2e" stroke="#d99ba8" stroke-width="3" />
+                <line x1="74" y1="132" x2="206" y2="132" stroke="#cbd5e1" stroke-width="3" />
+
+                <!-- 꺼내기 전 오븐 안 팬케이크 -->
+                <g id="insideBakedCake">
+                  <ellipse cx="140" cy="129" rx="44" ry="8" fill="#94a3b8" />
+                  <ellipse cx="140" cy="123" rx="36" ry="10" fill="#d98a4e" />
+                  <ellipse cx="140" cy="117" rx="34" ry="9" fill="#ebb068" />
+                </g>
+              </svg>
+
+              <!-- 꺼내진 후 따끈한 팬케이크 + 김 -->
+              <div id="takenOutCakeBox" class="hidden flex-col items-center animate-pop">
+                <div class="flex gap-2 mb-1">
+                  <span class="text-amber-500/80 text-sm animate-steam">〰️</span>
+                  <span class="text-amber-500/80 text-sm animate-steam" style="animation-delay: 0.5s">〰️</span>
+                  <span class="text-amber-500/80 text-sm animate-steam" style="animation-delay: 1s">〰️</span>
+                </div>
+                <div class="w-32 h-11 rounded-full bg-gradient-to-b from-amber-300 to-amber-600 shadow-lg border-2 border-amber-200 flex items-center justify-center">
+                  <span class="font-cute text-lg font-bold text-amber-950">따끈 팬케이크 🥞</span>
+                </div>
+              </div>
+            </div>
+
+            <button
+              id="takeOutBtn"
+              type="button"
+              onclick="handleTakeOut()"
+              class="btn-candy mt-2 px-7 py-3 rounded-2xl bg-gradient-to-r from-pink-400 to-rose-500 text-white font-cute text-2xl font-bold shadow-md border-b-4 border-rose-600 cursor-pointer"
+            >
+              조심스럽게 꺼내기! 🧤
+            </button>
+          </div>
+
+          <div class="flex justify-end pt-3 border-t border-amber-100">
+            <button
+              id="nextFromTakeOutBtn"
+              type="button"
+              disabled
+              onclick="sfx.click(); goToScreen('step6');"
+              class="btn-candy w-full sm:w-auto px-7 py-3 rounded-2xl bg-pink-500 disabled:bg-stone-200 disabled:text-stone-400 text-white font-cute text-2xl font-bold shadow-md disabled:shadow-none cursor-pointer disabled:cursor-not-allowed"
+            >
+              다음: 접시에 담기 →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleTakeOut() {
+      if (state.takenOut) return;
+      state.takenOut = true;
+      sfx.stepComplete();
+      spawnHeart('✨');
+
+      document.getElementById('insideBakedCake').setAttribute('opacity', '0');
+      const takenBox = document.getElementById('takenOutCakeBox');
+      takenBox.classList.remove('hidden');
+      takenBox.classList.add('flex');
+
+      document.getElementById('takeOutBadge').textContent = '꺼내기 완료!';
+      document.getElementById('takeOutBtn').disabled = true;
+      document.getElementById('takeOutBtn').classList.add('opacity-50');
+      document.getElementById('nextFromTakeOutBtn').disabled = false;
+
+      setMomoExpression({
+        mood: 'happy',
+        mouth: 'open',
+        badge: '꺼내기 성공!',
+        sweat: false,
+        speech: '성공! 데이지도 안고 무사히 꺼냈어! 이제 예쁜 접시에 담아 보자!'
+      });
+    }
+
+    // [6단계: 접시에 담기]
+    function renderStep6Plate() {
+      setMomoExpression({
+        mood: 'happy',
+        mouth: 'smile',
+        badge: '6단계 · 플레이팅',
+        sweat: false,
+        speech: '카페 접시 위에 폭신한 팬케이크를 사뿐히 올려 보자!'
+      });
+
+      stageCard.innerHTML = `
+        <div class="animate-pop flex flex-col h-full justify-between">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold bg-pink-100 text-pink-600 px-3 py-1 rounded-full">STEP 06 / 07</span>
+            <span id="plateStatusText" class="text-sm font-bold text-amber-900">접시 준비됨</span>
+          </div>
+
+          <div class="text-center my-1">
+            <h2 class="font-cute text-3xl sm:text-4xl font-bold text-amber-950">6단계 · 접시에 담기</h2>
+            <p class="text-xs sm:text-sm text-amber-900/75 mt-1">접시 담기 버튼을 눌러 팬케이크를 예쁜 접시에 올려주세요!</p>
+          </div>
+
+          <div class="flex flex-col items-center justify-center my-2">
+            <div class="w-64 sm:w-72 h-48 flex items-center justify-center">
+              <svg viewBox="0 0 280 190" class="w-full h-full drop-shadow-md">
+                <!-- 카페 접시 -->
+                <ellipse cx="140" cy="142" rx="104" ry="28" fill="#fffdf9" stroke="#f3d5dc" stroke-width="3" />
+                <ellipse cx="140" cy="142" rx="76" ry="18" fill="#fff4f7" />
+
+                <!-- 접시 위 팬케이크 스택 (담기 전엔 살짝 위에서 대기) -->
+                <g id="platedStack" transform="translate(0, -34)" opacity="0.45" class="transition-all duration-500">
+                  <!-- 아랫장 -->
+                  <ellipse cx="140" cy="136" rx="54" ry="13" fill="#c9783d" />
+                  <ellipse cx="140" cy="131" rx="54" ry="13" fill="#e8a55d" />
+                  <!-- 윗장 -->
+                  <ellipse cx="140" cy="121" rx="48" ry="12" fill="#c9783d" />
+                  <ellipse cx="140" cy="116" rx="48" ry="12" fill="#f3b772" />
+                  <!-- 녹는 버터 조각 -->
+                  <rect x="131" y="110" width="18" height="9" rx="3" fill="#fff099" stroke="#f5cb5c" stroke-width="1.5" />
+                </g>
+              </svg>
+            </div>
+
+            <button
+              id="plateBtn"
+              type="button"
+              onclick="handlePlateCake()"
+              class="btn-candy mt-1 px-7 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-pink-400 text-white font-cute text-2xl font-bold shadow-md border-b-4 border-pink-500 cursor-pointer"
+            >
+              접시에 사뿐히 담기! 🍽️
+            </button>
+          </div>
+
+          <div class="flex justify-end pt-3 border-t border-amber-100">
+            <button
+              id="nextFromPlateBtn"
+              type="button"
+              disabled
+              onclick="sfx.click(); goToScreen('step7');"
+              class="btn-candy w-full sm:w-auto px-7 py-3 rounded-2xl bg-pink-500 disabled:bg-stone-200 disabled:text-stone-400 text-white font-cute text-2xl font-bold shadow-md disabled:shadow-none cursor-pointer disabled:cursor-not-allowed"
+            >
+              다음: 데코하기 →
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handlePlateCake() {
+      if (state.plated) return;
+      state.plated = true;
+      sfx.stepComplete();
+      spawnHeart('🍽️');
+
+      const stack = document.getElementById('platedStack');
+      stack.setAttribute('transform', 'translate(0, 0)');
+      stack.setAttribute('opacity', '1');
+
+      document.getElementById('plateStatusText').textContent = '접시에 담기 완료!';
+      document.getElementById('plateBtn').disabled = true;
+      document.getElementById('plateBtn').classList.add('opacity-50');
+      document.getElementById('nextFromPlateBtn').disabled = false;
+
+      setMomoExpression({
+        mood: 'sparkle',
+        mouth: 'open',
+        badge: '플레이팅 완성!',
+        sweat: false,
+        speech: '너무 예쁘다!! 이제 토핑을 마음껏 올려서 나만의 팬케이크로 꾸며 보자!'
+      });
+    }
+
+    // [7단계: 데코하기]
+    const TOPPING_CATALOG = [
+      { id: 'strawberry', label: '딸기', emoji: '🍓' },
+      { id: 'blueberry', label: '블루베리', emoji: '🫐' },
+      { id: 'banana', label: '바나나', emoji: '🍌' },
+      { id: 'syrup', label: '메이플시럽', emoji: '🍯' },
+      { id: 'cream', label: '생크림', emoji: '🍦' },
+      { id: 'sprinkle', label: '슈가/스프링클', emoji: '✨' }
+    ];
+
+    function renderStep7Decorate() {
+      setMomoExpression({
+        mood: 'sparkle',
+        mouth: 'yum',
+        badge: '7단계 · 데코 타임',
+        sweat: false,
+        speech: '토핑을 고른 뒤 팬케이크 위를 톡톡 눌러서 예쁘게 꾸며줘! 다 꾸미면 [먹기!] 버튼이 나타날 거야!'
+      });
+
+      stageCard.innerHTML = `
+        <div class="animate-pop flex flex-col h-full justify-between">
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-bold bg-pink-100 text-pink-600 px-3 py-1 rounded-full">STEP 07 / 07</span>
+            <div class="flex items-center gap-2">
+              <span id="toppingCountBadge" class="text-xs sm:text-sm font-bold text-amber-900">토핑 ${state.placedToppings.length}개</span>
+              <button
+                type="button"
+                onclick="clearToppings()"
+                class="text-xs font-semibold text-rose-600 hover:text-rose-700 bg-rose-50 px-2.5 py-1 rounded-lg border border-rose-200 cursor-pointer"
+              >
+                초기화
+              </button>
+            </div>
+          </div>
+
+          <div class="text-center my-1">
+            <h2 class="font-cute text-3xl sm:text-4xl font-bold text-amber-950">7단계 · 나만의 팬케이크 데코</h2>
+            <p class="text-xs sm:text-sm text-amber-900/75 mt-0.5">토핑을 선택하고 접시/팬케이크 위를 클릭해 배치하세요!</p>
+          </div>
+
+          <!-- 토핑 팔레트 -->
+          <div class="grid grid-cols-3 sm:grid-cols-6 gap-1.5 my-2">
+            ${TOPPING_CATALOG.map(t => {
+              const active = state.selectedTopping === t.id;
+              return `
+                <button
+                  type="button"
+                  data-topping="${t.id}"
+                  onclick="selectTopping('${t.id}')"
+                  class="topping-choice flex flex-col items-center justify-center p-2 rounded-2xl border-2 transition cursor-pointer ${
+                    active
+                      ? 'bg-pink-100 border-pink-400 shadow-sm scale-[1.03]'
+                      : 'bg-amber-50/70 border-amber-200/70 hover:bg-amber-100/70'
+                  }"
+                >
+                  <span class="text-xl sm:text-2xl">${t.emoji}</span>
+                  <span class="text-[11px] font-bold text-amber-950 mt-0.5 truncate w-full text-center">${t.label}</span>
+                </button>
+              `;
+            }).join('')}
+          </div>
+
+          <!-- 데코 캔버스 스테이지 -->
+          <div
+            id="decoCanvas"
+            onclick="handleDecoCanvasClick(event)"
+            class="deco-stage relative w-full h-44 sm:h-48 rounded-2xl border-2 border-dashed border-amber-300 flex items-center justify-center overflow-hidden cursor-crosshair select-none"
+            title="여기를 클릭해서 선택한 토핑을 올려보세요!"
+          >
+            <!-- 기본 팬케이크 & 접시 배경 -->
+            <svg viewBox="0 0 320 180" class="w-64 sm:w-72 h-full pointer-events-none">
+              <ellipse cx="160" cy="142" rx="115" ry="26" fill="#ffffff" stroke="#f0cfd7" stroke-width="3" />
+              <ellipse cx="160" cy="142" rx="86" ry="18" fill="#fff3f6" />
+              <ellipse cx="160" cy="133" rx="60" ry="14" fill="#c9783d" />
+              <ellipse cx="160" cy="128" rx="60" ry="14" fill="#e8a55d" />
+              <ellipse cx="160" cy="117" rx="52" ry="13" fill="#c9783d" />
+              <ellipse cx="160" cy="112" rx="52" ry="13" fill="#f5be79" />
+            </svg>
+
+            <!-- 배치된 토핑 레이어 -->
+            <div id="placedToppingsLayer" class="absolute inset-0 pointer-events-none"></div>
+          </div>
+
+          <!-- 먹기! 버튼 -->
+          <div class="pt-3 mt-2 border-t border-amber-100 flex items-center justify-between gap-3">
+            <span class="text-xs text-amber-800/80">
+              토핑을 올리거나 바로 먹어도 좋아요!
+            </span>
+            <button
+              type="button"
+              onclick="sfx.fanfare(); goToScreen('ending');"
+              class="btn-candy px-8 py-3 rounded-2xl bg-gradient-to-r from-pink-500 via-rose-500 to-amber-400 text-white font-cute text-2xl sm:text-3xl font-bold shadow-lg shadow-pink-300/60 border-b-4 border-rose-600 cursor-pointer"
+            >
+              먹기! 😋
+            </button>
+          </div>
+        </div>
+      `;
+
+      renderPlacedToppings();
+    }
+
+    function selectTopping(toppingId) {
+      state.selectedTopping = toppingId;
+      sfx.click();
+      document.querySelectorAll('.topping-choice').forEach(btn => {
+        const isSelected = btn.getAttribute('data-topping') === toppingId;
+        btn.classList.toggle('bg-pink-100', isSelected);
+        btn.classList.toggle('border-pink-400', isSelected);
+        btn.classList.toggle('shadow-sm', isSelected);
+        btn.classList.toggle('scale-[1.03]', isSelected);
+        btn.classList.toggle('bg-amber-50/70', !isSelected);
+        btn.classList.toggle('border-amber-200/70', !isSelected);
+      });
+    }
+
+    function handleDecoCanvasClick(event) {
+      const canvas = document.getElementById('decoCanvas');
+      if (!canvas) return;
+      const rect = canvas.getBoundingClientRect();
+      const xPct = ((event.clientX - rect.left) / rect.width) * 100;
+      const yPct = ((event.clientY - rect.top) / rect.height) * 100;
+
+      const info = TOPPING_CATALOG.find(t => t.id === state.selectedTopping) || TOPPING_CATALOG[0];
+      const rot = Math.round((Math.random() - 0.5) * 32);
+
+      state.placedToppings.push({
+        id: Date.now() + Math.random(),
+        emoji: info.emoji,
+        x: Math.max(12, Math.min(88, xPct)),
+        y: Math.max(18, Math.min(82, yPct)),
+        rot
+      });
+
+      sfx.pop();
+      if (state.placedToppings.length % 3 === 0) spawnHeart('🍓');
+      renderPlacedToppings();
+    }
+
+    function clearToppings() {
+      state.placedToppings = [];
+      sfx.click();
+      renderPlacedToppings();
+      showToast('토핑을 모두 지웠어요!');
+    }
+
+    function renderPlacedToppings() {
+      const layer = document.getElementById('placedToppingsLayer');
+      const badge = document.getElementById('toppingCountBadge');
+      if (!layer) return;
+
+      if (badge) badge.textContent = `토핑 ${state.placedToppings.length}개`;
+
+      layer.innerHTML = state.placedToppings.map(item => `
+        <span
+          class="absolute text-2xl sm:text-3xl -translate-x-1/2 -translate-y-1/2 animate-pop drop-shadow"
+          style="left: ${item.x}%; top: ${item.y}%; transform: translate(-50%, -50%) rotate(${item.rot}deg);"
+        >
+          ${item.emoji}
+        </span>
+      `).join('');
+    }
+
+    // ==========================================
+    // 7. 먹기 & 엔딩 화면
+    // ==========================================
+    function renderEndingScreen() {
+      setMomoExpression({
+        mood: 'sparkle',
+        mouth: 'yum',
+        badge: '맛있다 · 감동!',
+        sweat: false,
+        speech: '우와아~ 비주얼이 완벽해! 한 입 먹어보자! 냠~ 너무 맛있어!!'
+      });
+
+      spawnHeart('💖');
+      spawnHeart('✨');
+
+      const toppingsSummary = state.placedToppings.length > 0
+        ? state.placedToppings.map(t => t.emoji).join(' ')
+        : '심플 클래식';
+
+      stageCard.innerHTML = `
+        <div class="animate-pop flex flex-col h-full justify-between text-center">
+          <div>
+            <div class="inline-flex items-center gap-1.5 bg-pink-100 text-pink-600 text-xs font-bold px-3.5 py-1 rounded-full mb-2">
+              <span>🎉</span> 팬케이크 완성 & 시식
+            </div>
+            <h2 id="endingTitle" class="font-cute text-3xl sm:text-5xl font-bold text-amber-950">
+              정말 맛있어요! 🥞💕
+            </h2>
+            <p id="endingSubtitle" class="text-xs sm:text-sm text-amber-900/75 mt-1">
+              내가 꾸민 토핑: <span class="font-semibold">${toppingsSummary}</span>
+            </p>
+          </div>
+
+          <!-- 시식 인터랙티브 팬케이크 -->
+          <div id="eatStage" class="my-3 bg-gradient-to-b from-amber-50/90 to-pink-50/80 rounded-3xl p-4 border border-amber-200/70 flex flex-col items-center justify-center relative overflow-hidden">
+            <div id="eatenCakeVisual" class="relative w-52 h-28 flex items-center justify-center transition-transform">
+              <svg viewBox="0 0 220 120" class="w-full h-full drop-shadow">
+                <ellipse cx="110" cy="96" rx="85" ry="18" fill="#ffffff" stroke="#f2cfd8" stroke-width="2.5" />
+                <ellipse id="eatCakeBody" cx="110" cy="84" rx="56" ry="16" fill="#e8a55d" />
+                <ellipse id="eatCakeTop" cx="110" cy="74" rx="52" ry="14" fill="#f6c27e" />
+                <!-- 한 입 베어문 효과 원(먹을수록 커짐) -->
+                <circle id="biteCutout1" cx="152" cy="74" r="0" fill="#fff7ee" />
+                <circle id="biteCutout2" cx="136" cy="83" r="0" fill="#fff7ee" />
+                <circle id="biteCutout3" cx="115" cy="76" r="0" fill="#fff7ee" />
+              </svg>
+              <div class="absolute inset-0 flex items-center justify-center gap-1 text-xl pointer-events-none">
+                ${state.placedToppings.slice(0, 5).map(t => `<span>${t.emoji}</span>`).join('')}
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-center gap-2.5 mt-2">
+              <button
+                id="takeBiteBtn"
+                type="button"
+                onclick="handleTakeBite()"
+                class="btn-candy px-6 py-2.5 rounded-2xl bg-pink-500 text-white font-cute text-2xl font-bold shadow-md border-b-4 border-rose-600 cursor-pointer"
+              >
+                한 입 더 냠냠! 😋
+              </button>
+            </div>
+          </div>
+
+          <!-- 다시 만들기 버튼 -->
+          <div class="pt-3 border-t border-amber-100 flex flex-col sm:flex-row items-center justify-between gap-3">
+            <span class="text-xs sm:text-sm text-amber-800/80">
+              오늘의 베이킹 대성공! 다른 토핑으로도 만들어 볼까요?
+            </span>
+            <button
+              type="button"
+              onclick="sfx.pop(); restartAll();"
+              class="btn-candy w-full sm:w-auto px-7 py-3 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-400 text-white font-cute text-2xl font-bold shadow-md border-b-4 border-orange-500 cursor-pointer"
+            >
+              다시 만들기 🔄
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function handleTakeBite() {
+      sfx.bite();
+      spawnHeart('😋');
+
+      const visual = document.getElementById('eatenCakeVisual');
+      if (visual) {
+        visual.classList.remove('animate-bite');
+        void visual.offsetWidth;
+        visual.classList.add('animate-bite');
+      }
+
+      state.bitesTaken += 1;
+      if (state.bitesTaken >= 1) {
+        const c1 = document.getElementById('biteCutout1');
+        if (c1) c1.setAttribute('r', '15');
+      }
+      if (state.bitesTaken >= 2) {
+        const c2 = document.getElementById('biteCutout2');
+        if (c2) c2.setAttribute('r', '16');
+      }
+      if (state.bitesTaken >= 3) {
+        const c3 = document.getElementById('biteCutout3');
+        if (c3) c3.setAttribute('r', '17');
+      }
+
+      const lines = [
+        '음~ 부드러운 반죽이랑 달콤함이 입안에서 사르르 녹아!',
+        '행복해지는 맛이야…! 네가 만들어서 더 맛있는 것 같아!',
+        '접시까지 싹싹 비우고 싶을 만큼 완벽한 팬케이크였어! 고마워!'
+      ];
+      const msg = lines[(state.bitesTaken - 1) % lines.length];
+
+      setMomoExpression({
+        mood: 'sparkle',
+        mouth: 'yum',
+        badge: '행복 만땅!',
+        sweat: false,
+        speech: msg
+      });
+    }
+
+    function restartAll() {
+      resetBakingState();
+      goToScreen('start');
+    }
+
+    // ==========================================
+    // 8. 초기 진입 실행
+    // ==========================================
+    window.addEventListener('DOMContentLoaded', () => {
+      goToScreen('start');
+    });
+  </script>
+</body>
+</html>
